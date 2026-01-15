@@ -1,0 +1,20 @@
+Checklist for project requirements:
+
+URL aplikacije u cloudu: (Nije deployano, lokalni development)
+
+interpolation/one-way binding - Da, src/views/BookList.vue, :6 ({{ store.totalRead }}), src/components/BookCard.vue: :3 ({{ book.title }})
+two-way binding - Da, src/views/AddBook.vue, :12 (v-model="form.title"), :23, :33. Varijabla form.title je dvosmjerno povezana s input poljem.
+methods - Da, src/views/AddBook.vue, :49 (submitForm), src/views/BookList.vue: :41 (handleToggleRead).
+computed properties - Da, src/views/BookDetail.vue, :37 (book), :43 (statusText). Također u src/stores/bookStore.js :9 (totalRead).
+barem jedan scoped style - Da, src/components/BookCard.vue, :30 (<style scoped>).
+koristiti barem jedan lifecycle hook - Da, src/views/BookList.vue, :36 (onMounted).
+routing (više stranica) - Da, src/router/index.js.
+aplikacija mora biti bookmarkable - Da, koristi se createWebHistory u src/router/index.js :5.
+dinamičko usmjeravanje s 404 stranicom - Da, src/router/index.js, :20 (/books/:id), :27 (/:pathMatch(.*)*).
+(barem) dvije komponente - Da, BookList.vue i BookDetail.vue kao view komponente, BookCard.vue kao child komponenta.
+komponenta bez stanja, koristiti properties - Da, src/components/BookCard.vue. Prima 'book' prop (:4).
+komponenta sa stanjem - Da, src/views/AddBook.vue. Ima formu i stanje submitanja.
+barem jedna komponenta mora emitirati barem jedan event - Da, src/components/BookCard.vueemitira 'toggle-read' na liniji :10.
+store (Pinia) - Da, src/stores/bookStore.js. Koristi se u većini komponenti.
+asinkroni dohvat podataka s backenda - Da, src/stores/bookStore.js, :14 (fetchBooks), :29 (addBook). Koristi se setTimeout za simulaciju.
+ostvariti asinkrono (lazy, po potrebi) učitavanje nekog dijela aplikacije - Da, src/router/index.js, :17 (lazy loading AddBook), :23 (lazy loading BookDetail).
